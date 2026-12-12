@@ -431,7 +431,9 @@ def main():
     train_ds = GrammarDataset(train_df, args.max_audio_sec, train=True, debug_aug=args.debug_aug)
     val_ds = GrammarDataset(val_df, args.max_audio_sec, train=False)
     train_loader = make_loader(train_ds, collator, args.batch_size, True, args.num_workers, g)
-    val_loader = make_loader(val_ds, collator, args.batch_size, False, args.num_workers)
+    # Use num_workers=0 for the 13-clip val split so macOS 'spawn' doesn't open a second worker pool
+    # alongside train_loader's persistent workers.
+    val_loader = make_loader(val_ds, collator, args.batch_size, False, 0)
 
     model = GrammarScorer(args.audio_model, args.text_model, d=args.d_model,
                           label_mean=label_mean).to(device)
