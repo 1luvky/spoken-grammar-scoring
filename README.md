@@ -195,11 +195,18 @@ Rather than trusting that code "runs without throwing", `sanity_checks.py` verif
 
 > **Statistical Note (`val n = 13`):** Because the entire labeled dataset has 68 clips, an 80/20 stratified split leaves **13 validation clips** (`[1.5, 2.0, 2.0, 2.5, 2.5, 3.0×5, 3.5, 4.0, 4.5]`). At $n = 13$, the 95% confidence interval on Pearson $r \approx 0.4$ spans roughly $\pm 0.45$, so small metric differences should be interpreted cautiously alongside training-loss convergence and comparison to the constant-mean baseline.
 
-| Model / Run | Audio Cap | Epochs | Batch | `lr_seq` / `lr_head` | `clip_norm` | Loss (`w_l1`/`w_mse`) | Val Pearson ↑ | Val RMSE ↓ | Notes |
+| Model / Run | Audio Cap | Epochs | Batch | `lr_seq` / `lr_head` | `clip_norm` | Loss (`w_l1`/`w_mse`) | Val Pearson ↑ | Val RMSE ↓ | Notes / Decision |
 |---|---:|---:|---:|---|---:|---|---:|---:|---|
 | **Predict-train-mean baseline** ($\hat{y} \equiv 2.845$) | — | — | — | — | — | — | `NaN` (0.0) | **0.7892** | Full-68 label std: `0.795` |
-| **v1 (`checkpoint.pt`)** (`logs/train_v1_smoke.log`) | 20 s | 1 | 4 | `1e-4` / `1e-3` | 1.0 | `1.0` / `1.0` | **0.3185** | **0.7882** | On par with the predict-mean baseline (RMSE `0.7882` vs `0.7892`, `n=13` – within noise); pipeline verified, not tuned. |
+| **v1 (smoke baseline)** (`logs/train_v1_smoke.log`) | 20 s | 1 | 4 | `1e-4` / `1e-3` | 1.0 | `1.0` / `1.0` | **0.3185** | **0.7882** | On par with the predict-mean baseline (RMSE `0.7882` vs `0.7892`, `n=13` – within noise); pipeline verified, not tuned. |
 | **v2 (stopped after 0/6 epochs)** (`logs/train_v2.log`) | 30 s | 0/6 | 2 | `3e-4` / `3e-3` | 5.0 | `0.5` / `1.0` | — | — | Reached `ep1 step 25/28` in 38 s, then stalled spawning a 2nd `num_workers=2` pool for `val_loader` (fixed by `num_workers=0` on `val_loader`). |
+| **v3 — KEPT (`checkpoint.pt`)** (`logs/train_v3.log`) | 30 s | 4 | 2 | `3e-4` / `3e-3` | 5.0 | `0.5` / `1.0` | **0.3792** | **0.7350** | **Kept:** Val RMSE dropped by `0.0532` vs `v1` (`0.7350` vs `0.7882`, clearing the `>= 0.02` margin) and `0.0542` vs mean baseline (`0.7892`), while train loss dropped `1.2333 → 0.5771` (`n=13` caveat still applies). |
+
+**Per-epoch progression of `v3` (`logs/train_v3.log`, same `seed=42` split as `v1`):**
+- **Epoch 1/4:** `train L1=0.7116 MSE=0.8775 total=1.2333` | `val Pearson=0.3410, RMSE=1.1060` (pred range `[2.01, 2.16]`)
+- **Epoch 2/4:** `train L1=0.7896 MSE=0.9611 total=1.3559` | `val Pearson=0.2726, RMSE=0.7805` (pred range `[2.80, 3.07]`)
+- **Epoch 3/4:** `train L1=0.5008 MSE=0.4954 total=0.7458` | `val Pearson=0.3375, RMSE=0.7456` (pred range `[2.24, 3.20]`)
+- **Epoch 4/4:** `train L1=0.4152 MSE=0.3695 total=0.5771` | `val Pearson=0.3792, RMSE=0.7350` (pred range `[2.06, 3.10]`)
 
 **Rationale for `v2` adjustments from `v1` diagnostics:**
 1. In `v1`, pre-clip gradient norm averaged `7.91` (max `16.79`) against `--clip_norm 1.0`, acting as an implicit $8\text{–}17\times$ learning-rate reduction; relaxing `--clip_norm 5.0` lets informative gradients pass while still guarding spikes.
@@ -213,14 +220,14 @@ Running `python test.py --split val` and `python test.py --split test --out pred
 
 ```text
 $ python test.py --split val
-loaded checkpoint.pt: epoch=1 seed=42 max_audio_sec=20.0 stored val metrics={'pearson': 0.3185307684694716, 'rmse': 0.788238568863482}
+loaded checkpoint.pt: epoch=4 seed=42 max_audio_sec=30.0 stored val metrics={'pearson': 0.3791504369808189, 'rmse': 0.7350259794770735}
 wrote preds.csv (13 rows, original file order)
-val: Pearson=0.3185 RMSE=0.7882 (predict-train-mean baseline RMSE=0.7892) n=13
+val: Pearson=0.3792 RMSE=0.7350 (predict-train-mean baseline RMSE=0.7892) n=13
 
 $ python test.py --split test --out preds_test.csv
-loaded checkpoint.pt: epoch=1 seed=42 max_audio_sec=20.0 stored val metrics={'pearson': 0.3185307684694716, 'rmse': 0.788238568863482}
+loaded checkpoint.pt: epoch=4 seed=42 max_audio_sec=30.0 stored val metrics={'pearson': 0.3791504369808189, 'rmse': 0.7350259794770735}
 wrote preds_test.csv (32 rows, original file order)
-test: no labels -> metrics skipped; pred range [2.72, 3.28]
+test: no labels -> metrics skipped; pred range [1.78, 3.30]
 ```
 
 ---

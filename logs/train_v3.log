@@ -1,0 +1,46 @@
+train=55 val=13 | train label mean=2.845 | val labels=[1.5, 2.0, 2.0, 2.5, 2.5, 3.0, 3.0, 3.0, 3.0, 3.0, 3.5, 4.0, 4.5]
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 73031.70it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26243.25it/s]
+params: frozen=203,853,952 trainable=2,531,868
+optimizer param groups:
+  seq_decay      lr=3.0e-04 weight_decay=0.01 tensors= 14 params=1,868,032
+      e.g. ['audio_proj.weight', 'audio_tf.self_attn.in_proj_weight', 'audio_tf.self_attn.out_proj.weight', 'audio_tf.linear1.weight']
+  seq_no_decay   lr=3.0e-04 weight_decay=0.00 tensors= 20 params=7,169
+      e.g. ['audio_proj.bias', 'audio_tf.self_attn.in_proj_bias', 'audio_tf.self_attn.out_proj.bias', 'audio_tf.linear1.bias']
+  head_decay     lr=3.0e-03 weight_decay=0.01 tensors=  3 params=655,616
+      e.g. ['gate.weight', 'head.0.weight', 'head.3.weight']
+  head_no_decay  lr=3.0e-03 weight_decay=0.00 tensors=  5 params=1,051
+      e.g. ['audio_lw.layer_weights', 'text_lw.layer_weights', 'gate.bias', 'head.0.bias']
+steps/epoch=28 total_steps=112 warmup_steps=11
+  ep1 step 1/28 loss=0.2445 l1=0.2923 mse=0.0983 grad_norm=2.153 lr_seq=2.73e-05 lr_head=2.73e-04 (5s)
+  ep1 step 5/28 loss=0.9703 l1=0.6688 mse=0.6359 grad_norm=6.072 lr_seq=1.36e-04 lr_head=1.36e-03 (10s)
+  ep1 step 10/28 loss=0.2539 l1=0.2741 mse=0.1168 grad_norm=7.973 lr_seq=2.73e-04 lr_head=2.73e-03 (16s)
+  ep1 step 15/28 loss=2.5780 l1=1.3734 mse=1.8913 grad_norm=38.499 lr_seq=2.99e-04 lr_head=2.99e-03 (23s)
+  ep1 step 20/28 loss=0.0718 l1=0.1135 mse=0.0150 grad_norm=3.627 lr_seq=2.94e-04 lr_head=2.94e-03 (29s)
+  ep1 step 25/28 loss=1.7465 l1=1.0675 mse=1.2128 grad_norm=18.827 lr_seq=2.86e-04 lr_head=2.86e-03 (35s)
+epoch 1/4 | train L1=0.7116 MSE=0.8775 total=1.2333 | grad_norm mean=12.306 max=38.499 | val Pearson=0.3410 RMSE=1.1060 | pred range [2.01, 2.16] | 46s
+saved checkpoint -> ckpt_v3.pt (42 tensors)
+  ep2 step 1/28 loss=1.4264 l1=0.9682 mse=0.9423 grad_norm=4.529 lr_seq=2.78e-04 lr_head=2.78e-03 (1s)
+  ep2 step 5/28 loss=2.2838 l1=1.0300 mse=1.7688 grad_norm=9.086 lr_seq=2.67e-04 lr_head=2.67e-03 (6s)
+  ep2 step 10/28 loss=5.4409 l1=2.0954 mse=4.3932 grad_norm=29.848 lr_seq=2.51e-04 lr_head=2.51e-03 (13s)
+  ep2 step 15/28 loss=0.1281 l1=0.1862 mse=0.0350 grad_norm=1.504 lr_seq=2.33e-04 lr_head=2.33e-03 (19s)
+  ep2 step 20/28 loss=0.7936 l1=0.6250 mse=0.4811 grad_norm=6.467 lr_seq=2.13e-04 lr_head=2.13e-03 (25s)
+  ep2 step 25/28 loss=0.4427 l1=0.4573 mse=0.2141 grad_norm=8.074 lr_seq=1.91e-04 lr_head=1.91e-03 (31s)
+epoch 2/4 | train L1=0.7896 MSE=0.9611 total=1.3559 | grad_norm mean=10.654 max=29.848 | val Pearson=0.2726 RMSE=0.7805 | pred range [2.80, 3.07] | 43s
+saved checkpoint -> ckpt_v3.pt (42 tensors)
+  ep3 step 1/28 loss=0.5371 l1=0.4125 mse=0.3308 grad_norm=4.798 lr_seq=1.73e-04 lr_head=1.73e-03 (1s)
+  ep3 step 5/28 loss=0.2636 l1=0.3100 mse=0.1085 grad_norm=1.960 lr_seq=1.55e-04 lr_head=1.55e-03 (6s)
+  ep3 step 10/28 loss=0.1088 l1=0.1403 mse=0.0386 grad_norm=3.525 lr_seq=1.32e-04 lr_head=1.32e-03 (13s)
+  ep3 step 15/28 loss=0.3465 l1=0.3843 mse=0.1543 grad_norm=3.441 lr_seq=1.09e-04 lr_head=1.09e-03 (19s)
+  ep3 step 20/28 loss=0.5970 l1=0.4674 mse=0.3633 grad_norm=13.656 lr_seq=8.73e-05 lr_head=8.73e-04 (25s)
+  ep3 step 25/28 loss=0.7757 l1=0.6491 mse=0.4512 grad_norm=16.259 lr_seq=6.71e-05 lr_head=6.71e-04 (32s)
+epoch 3/4 | train L1=0.5008 MSE=0.4954 total=0.7458 | grad_norm mean=7.954 max=18.029 | val Pearson=0.3375 RMSE=0.7456 | pred range [2.24, 3.20] | 44s
+saved checkpoint -> ckpt_v3.pt (42 tensors)
+  ep4 step 1/28 loss=0.8789 l1=0.6416 mse=0.5581 grad_norm=12.939 lr_seq=5.24e-05 lr_head=5.24e-04 (1s)
+  ep4 step 5/28 loss=1.2840 l1=0.8312 mse=0.8684 grad_norm=14.000 lr_seq=3.91e-05 lr_head=3.91e-04 (7s)
+  ep4 step 10/28 loss=0.0731 l1=0.1167 mse=0.0147 grad_norm=6.414 lr_seq=2.50e-05 lr_head=2.50e-04 (13s)
+  ep4 step 15/28 loss=0.0803 l1=0.1278 mse=0.0164 grad_norm=7.617 lr_seq=1.37e-05 lr_head=1.37e-04 (20s)
+  ep4 step 20/28 loss=0.0838 l1=0.1234 mse=0.0221 grad_norm=7.554 lr_seq=5.73e-06 lr_head=5.73e-05 (26s)
+  ep4 step 25/28 loss=2.3438 l1=1.0478 mse=1.8199 grad_norm=13.881 lr_seq=1.14e-06 lr_head=1.14e-05 (32s)
+epoch 4/4 | train L1=0.4152 MSE=0.3695 total=0.5771 | grad_norm mean=7.810 max=14.734 | val Pearson=0.3792 RMSE=0.7350 | pred range [2.06, 3.10] | 44s
+saved checkpoint -> ckpt_v3.pt (42 tensors)
