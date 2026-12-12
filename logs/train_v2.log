@@ -1,0 +1,20 @@
+train=55 val=13 | train label mean=2.845 | val labels=[1.5, 2.0, 2.0, 2.5, 2.5, 3.0, 3.0, 3.0, 3.0, 3.0, 3.5, 4.0, 4.5]
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 60967.08it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6883.96it/s]
+params: frozen=203,853,952 trainable=2,531,868
+optimizer param groups:
+  seq_decay      lr=3.0e-04 weight_decay=0.01 tensors= 14 params=1,868,032
+      e.g. ['audio_proj.weight', 'audio_tf.self_attn.in_proj_weight', 'audio_tf.self_attn.out_proj.weight', 'audio_tf.linear1.weight']
+  seq_no_decay   lr=3.0e-04 weight_decay=0.00 tensors= 20 params=7,169
+      e.g. ['audio_proj.bias', 'audio_tf.self_attn.in_proj_bias', 'audio_tf.self_attn.out_proj.bias', 'audio_tf.linear1.bias']
+  head_decay     lr=3.0e-03 weight_decay=0.01 tensors=  3 params=655,616
+      e.g. ['gate.weight', 'head.0.weight', 'head.3.weight']
+  head_no_decay  lr=3.0e-03 weight_decay=0.00 tensors=  5 params=1,051
+      e.g. ['audio_lw.layer_weights', 'text_lw.layer_weights', 'gate.bias', 'head.0.bias']
+steps/epoch=28 total_steps=168 warmup_steps=17
+  ep1 step 1/28 loss=0.2445 l1=0.2923 mse=0.0983 grad_norm=2.153 lr_seq=1.76e-05 lr_head=1.76e-04 (7s)
+  ep1 step 5/28 loss=0.9631 l1=0.6825 mse=0.6219 grad_norm=5.284 lr_seq=8.82e-05 lr_head=8.82e-04 (13s)
+  ep1 step 10/28 loss=0.2628 l1=0.3139 mse=0.1058 grad_norm=9.057 lr_seq=1.76e-04 lr_head=1.76e-03 (19s)
+  ep1 step 15/28 loss=0.1233 l1=0.1710 mse=0.0379 grad_norm=2.376 lr_seq=2.65e-04 lr_head=2.65e-03 (25s)
+  ep1 step 20/28 loss=0.8858 l1=0.7032 mse=0.5343 grad_norm=12.476 lr_seq=3.00e-04 lr_head=3.00e-03 (32s)
+  ep1 step 25/28 loss=0.1544 l1=0.2155 mse=0.0467 grad_norm=1.265 lr_seq=2.98e-04 lr_head=2.98e-03 (38s)

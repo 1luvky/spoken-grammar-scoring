@@ -19,10 +19,9 @@ def check(name, ok, detail=""):
     print(f"[{'PASS' if ok else 'FAIL'}] {name} {detail}", flush=True)
 
 
-def aug_draws(df, seed, num_workers, max_sec=5.0):
+def aug_draws(df, seed, num_workers, col, max_sec=5.0):
     """Iterate one epoch of the train loader; return [(idx, gain_db, snr_db), ...] in batch order."""
     ds = T.GrammarDataset(df, max_sec, train=True)
-    col = T.Collator("bert-base-uncased", 64)
     g = torch.Generator().manual_seed(seed)
     dl = torch.utils.data.DataLoader(ds, batch_size=4, shuffle=True, num_workers=num_workers,
                                      collate_fn=col, generator=g)
@@ -74,9 +73,10 @@ def main():
           f"{len(a['text'].split())} of {len(txt_full.split())} words kept for 20 s")
 
     # ---------------------------------------------------------------- worker RNG
-    r1 = aug_draws(tr_df, 7, num_workers=2)
-    r2 = aug_draws(tr_df, 7, num_workers=2)
-    r3 = aug_draws(tr_df, 8, num_workers=2)
+    col64 = T.Collator("bert-base-uncased", 64)
+    r1 = aug_draws(tr_df, 7, num_workers=2, col=col64)
+    r2 = aug_draws(tr_df, 7, num_workers=2, col=col64)
+    r3 = aug_draws(tr_df, 8, num_workers=2, col=col64)
     pairs = [(gn, sn) for _, gn, sn in r1]
     check("num_workers=2: no repeated draws across workers", len(set(pairs)) == len(pairs),
           f"{len(set(pairs))} unique of {len(pairs)}")
