@@ -1,0 +1,25 @@
+train=55 val=13 | train label mean=2.845 | val labels=[1.5, 2.0, 2.0, 2.5, 2.5, 3.0, 3.0, 3.0, 3.0, 3.0, 3.5, 4.0, 4.5]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|                                 | 0/211 [00:00<?, ?it/s]Loading weights: 100%|████████████████████| 211/211 [00:00<00:00, 69319.19it/s]
+Loading weights:   0%|                                 | 0/199 [00:00<?, ?it/s]Loading weights: 100%|████████████████████| 199/199 [00:00<00:00, 11550.40it/s]
+params: frozen=203,853,952 trainable=2,531,868
+optimizer param groups:
+  seq_decay      lr=1.0e-04 weight_decay=0.01 tensors= 14 params=1,868,032
+      e.g. ['audio_proj.weight', 'audio_tf.self_attn.in_proj_weight', 'audio_tf.self_attn.out_proj.weight', 'audio_tf.linear1.weight']
+  seq_no_decay   lr=1.0e-04 weight_decay=0.00 tensors= 20 params=7,169
+      e.g. ['audio_proj.bias', 'audio_tf.self_attn.in_proj_bias', 'audio_tf.self_attn.out_proj.bias', 'audio_tf.linear1.bias']
+  head_decay     lr=1.0e-03 weight_decay=0.01 tensors=  3 params=655,616
+      e.g. ['gate.weight', 'head.0.weight', 'head.3.weight']
+  head_no_decay  lr=1.0e-03 weight_decay=0.00 tensors=  5 params=1,051
+      e.g. ['audio_lw.layer_weights', 'text_lw.layer_weights', 'gate.bias', 'head.0.bias']
+steps/epoch=14 total_steps=14 warmup_steps=1
+  ep1 step 1/14 loss=0.3417 l1=0.2619 mse=0.0798 grad_norm=1.936 lr_seq=9.87e-05 lr_head=9.87e-04 (8s)
+  ep1 step 2/14 loss=1.0385 l1=0.6216 mse=0.4169 grad_norm=3.030 lr_seq=9.50e-05 lr_head=9.50e-04 (9s)
+  ep1 step 4/14 loss=2.7797 l1=0.9829 mse=1.7968 grad_norm=13.617 lr_seq=8.12e-05 lr_head=8.12e-04 (12s)
+  ep1 step 6/14 loss=1.0389 l1=0.5352 mse=0.5037 grad_norm=11.226 lr_seq=6.11e-05 lr_head=6.11e-04 (16s)
+  ep1 step 8/14 loss=1.1784 l1=0.6386 mse=0.5399 grad_norm=16.793 lr_seq=3.89e-05 lr_head=3.89e-04 (19s)
+  ep1 step 10/14 loss=0.3728 l1=0.2616 mse=0.1112 grad_norm=3.890 lr_seq=1.88e-05 lr_head=1.88e-04 (22s)
+  ep1 step 12/14 loss=1.6348 l1=0.8402 mse=0.7946 grad_norm=11.449 lr_seq=4.95e-06 lr_head=4.95e-05 (25s)
+  ep1 step 14/14 loss=0.3579 l1=0.2536 mse=0.1043 grad_norm=3.645 lr_seq=0.00e+00 lr_head=0.00e+00 (28s)
+epoch 1/1 | train L1=0.6289 MSE=0.7061 total=1.3350 | grad_norm mean=7.913 max=16.793 | val Pearson=0.3185 RMSE=0.7882 | pred range [2.94, 3.18] | 38s
+saved checkpoint -> smoke.pt (42 tensors)
