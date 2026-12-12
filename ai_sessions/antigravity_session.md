@@ -464,3 +464,27 @@ README, push. Tell me "ready to submit" so I can fill the form.
 
 
 ### Assistant Tool Calls (2026-12-12T04:54:40Z): `update_steps`, `run_command`
+
+
+## Assistant (2026-12-12T04:55:03Z)
+
+**Ready to submit!**
+
+- **Public GitHub Repository:** https://github.com/1luvky/spoken-grammar-scoring (`PUBLIC`, `data/` and `*.pt` ignored)
+- **Selected Checkpoint:** `v1` (`checkpoint.pt` & `ckpt.pt` locally — `val Pearson = 0.3185`, `val RMSE = 0.7882`, beating the predict-train-mean baseline `0.7892`; `v2` was stopped cleanly at the 3-minute hard-stop cutoff without touching the committed pipeline)
+- **Committed & Pushed Deliverables (`main @ 4c702f5`):**
+  - [train.py](file:///Users/lucky/Downloads/spoken-grammar/train.py) — full single-file training pipeline
+  - [test.py](file:///Users/lucky/Downloads/spoken-grammar/test.py) — inference script (reproduces `Pearson=0.3185, RMSE=0.7882` identically)
+  - [preds.csv](file:///Users/lucky/Downloads/spoken-grammar/preds.csv) (val split in original `train.csv` order) & [preds_test.csv](file:///Users/lucky/Downloads/spoken-grammar/preds_test.csv) (`test.csv` in original order)
+  - [transcribe.py](file:///Users/lucky/Downloads/spoken-grammar/transcribe.py), [transcripts.csv](file:///Users/lucky/Downloads/spoken-grammar/transcripts.csv), [sanity_checks.py](file:///Users/lucky/Downloads/spoken-grammar/sanity_checks.py), [requirements.txt](file:///Users/lucky/Downloads/spoken-grammar/requirements.txt)
+  - [README.md](file:///Users/lucky/Downloads/spoken-grammar/README.md), `logs/`, and [antigravity_session.md](file:///Users/lucky/Downloads/spoken-grammar/ai_sessions/antigravity_session.md)
+
+*(If you also have an external Claude chat link to add, paste it into Section 8 of `README.md` or send it here and I'll push a 2-second update after you submit the form.)*
+
+
+## User (2026-12-12T04:55:45Z)
+
+https://claude.ai/share/6173176a-b82f-4f95-b21d-90b9878ad627
+
+
+### Assistant Tool Calls (2026-12-12T04:55:45Z): `edit_file`, `run_command`

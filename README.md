@@ -243,5 +243,6 @@ test: no labels -> metrics skipped; pred range [2.72, 3.28]
 
 ## 8. AI Tool Usage & Interaction Sessions
 
-Per the assignment instructions, full interaction logs with AI tools used during this assessment are included directly in this repository under [`ai_sessions/`](ai_sessions/):
-- [`ai_sessions/antigravity_session.md`](ai_sessions/antigravity_session.md) — complete exported transcript of the Antigravity coding & verification session (dataset forensics, bug catches such as AAC-in-`.wav` and the `audio_160` split collision, architecture implementation, and verification checks).
+Per the assignment instructions, full interaction logs and shareable links for all AI tools used during this assessment are provided below:
+- **Claude Chat Session (Public Share Link):** https://claude.ai/share/6173176a-b82f-4f95-b21d-90b9878ad627
+- **Antigravity Agent Session (Exported Transcript):** [`ai_sessions/antigravity_session.md`](ai_sessions/antigravity_session.md) — complete exported transcript of the Antigravity coding & verification session (dataset forensics, bug catches such as AAC-in-`.wav` and the `audio_160` split collision, architecture implementation, and verification checks).
